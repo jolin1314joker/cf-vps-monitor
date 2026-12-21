@@ -1,6 +1,25 @@
-![Stars](https://img.shields.io/github/stars/kadidalax/cf-vps-monitor?style=for-the-badge&logo=github&label=Stars&color=ffb000) ![Forks](https://img.shields.io/github/forks/kadidalax/cf-vps-monitor?style=for-the-badge&logo=github&label=Forks&color=2ea44f) ![License](https://img.shields.io/github/license/kadidalax/cf-vps-monitor?style=for-the-badge&color=blue)
-# CF VPS Monitor
+<div align="center">
+  <h1>CF VPS Monitor</h1>
+  <p>
+    <strong>基于 Cloudflare Workers + Durable Objects + Go Agent 的轻量 VPS 探针与网站监控面板</strong><br />
+    <em>Lightweight VPS &amp; website monitoring panel powered by Cloudflare Workers, Durable Objects, Supabase &amp; Go Agent</em>
+  </p>
 
+  [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020.svg?style=flat-square)](https://workers.cloudflare.com)
+  [![Stars](https://img.shields.io/github/stars/jolin1314joker/cf-vps-monitor?style=flat-square&color=ffb000)](https://github.com/jolin1314joker/cf-vps-monitor)
+  [![Forks](https://img.shields.io/github/forks/jolin1314joker/cf-vps-monitor?style=flat-square&color=2ea44f)](https://github.com/jolin1314joker/cf-vps-monitor/forks)
+  [![License](https://img.shields.io/github/license/jolin1314joker/cf-vps-monitor?style=flat-square&color=4F8CFF)](https://github.com/jolin1314joker/cf-vps-monitor)
+</div>
+
+---
+
+## ✨ 项目简介 / Overview
+
+**中文**：`cf-vps-monitor` 是一个部署在 Cloudflare Workers 上的轻量级 VPS 探针与网站存活监控面板（衍生自 [`kadidalax/cf-vps-monitor`](https://github.com/kadidalax/cf-vps-monitor)）。无需额外面板服务器，通过 Durable Objects 实时推送、Supabase Postgres 持久化配置与历史数据，搭配轻量 Go Agent 采集服务器指标。
+
+**English**: `cf-vps-monitor` is a lightweight VPS and website monitoring panel running on Cloudflare Workers (forked from [`kadidalax/cf-vps-monitor`](https://github.com/kadidalax/cf-vps-monitor)). It uses Durable Objects for real-time coordination, Supabase Postgres for storage, and a Go Agent for metric collection.
+
+---
 CF VPS Monitor 是一个轻量 VPS 探针面板，使用 Cloudflare Workers 承载前端、API、实时连接和定时任务，使用 Durable Objects 协调实时状态，使用 Supabase Postgres 保存配置和历史数据，使用 Go Agent 在服务器上采集指标。
 
 
