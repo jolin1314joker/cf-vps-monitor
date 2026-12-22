@@ -138,10 +138,10 @@ function writeDeployConfig() {
   const source = readFileSync(sourceConfig, 'utf8');
   const supabaseUrl = resolveSupabaseUrl({ allowDryRunFallback: isDryRun });
   const commit = currentGitCommit();
-  let generated = supabaseUrl === null
-    // 整行删掉，配置里不含该变量 + --keep-vars ⇒ Cloudflare 保留线上已有值
-    ? source.replace(/^[ \t]*SUPABASE_URL[ \t]*=[ \t]*"[^"]*"[ \t]*\r?\n/m, '')
-    : source.replace(/SUPABASE_URL\s*=\s*"[^"]*"/, `SUPABASE_URL = "${supabaseUrl}"`);
+  let generated = source.replace(/^[ \t]*SUPABASE_URL[ \t]*=[ \t]*"[^"]*"[ \t]*\r?\n/m, '');
+  if (supabaseUrl !== null) {
+    generated = generated.replace('[vars]', `[vars]\nSUPABASE_URL = "${supabaseUrl}"`);
+  }
   generated = /\nCURRENT_GIT_COMMIT\s*=/.test(generated)
     ? generated.replace(/CURRENT_GIT_COMMIT\s*=\s*"[^"]*"/, `CURRENT_GIT_COMMIT = "${commit}"`)
     : generated.replace(/(\[vars\]\s*)/, `$1\nCURRENT_GIT_COMMIT = "${commit}"\n`);

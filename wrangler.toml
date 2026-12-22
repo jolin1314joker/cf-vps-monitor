@@ -4,6 +4,8 @@ compatibility_date = "2026-06-21"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 preview_urls = true
+# Manage SUPABASE_URL on the Worker; preserve it across deployments.
+keep_vars = true
 
 [observability]
 enabled = true
@@ -36,7 +38,6 @@ tag = "v2"
 new_sqlite_classes = ["RateLimitDO"]
 
 [vars]
-SUPABASE_URL = "https://PROJECT_REF.supabase.co"
 
 [assets]
 directory = "frontend/dist"

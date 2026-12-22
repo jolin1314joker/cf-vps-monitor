@@ -66,7 +66,9 @@ CF VPS Monitor 是一个轻量 VPS 探针面板，使用 Cloudflare Workers 承�
 
 ## 面板部署
 
-在 Cloudflare 的 **Settings → Build → Build Variables and Secrets** 中设置 `NODE_VERSION=24`、`GO_VERSION=1.26.8`（与 `agent/go.mod` 保持一致）。Workers Builds 官方镜像已包含 Go，也能按 `go.mod` 自动选择工具链。部署入口会先运行前后端检查、构建和 JavaScript/Go 测试；检查失败时不会发布。
+在 Cloudflare 的 **Settings → Build → Build Variables and Secrets** 中设置 `NODE_VERSION=24`、`GO_VERSION=1.26.8`（与 `agent/go.mod` 保持一致）。构建命令使用 `npm run build`，部署命令使用 `npm run deploy`。
+
+首次部署后，在 **Worker → Settings → Variables and Secrets** 核对运行时变量 `SUPABASE_URL` 和两个密钥。构建环境变量不会自动成为 Worker 运行时变量。两份 Wrangler 配置均启用了 `keep_vars`，更新时默认保留线上地址。请勿把项目地址或密钥写入仓库。
 
 ### Fork 原仓库部署【推荐，方便更新】
 
@@ -109,13 +111,18 @@ CF VPS Monitor 是一个轻量 VPS 探针面板，使用 Cloudflare Workers 承�
 npm ci
 npm run build
 npx wrangler login
-$env:SUPABASE_URL="https://xxxx.supabase.co"
+$projectUrl = (Read-Host "输入 Supabase 控制台中的 Project URL").Trim().TrimEnd('/')
+if ($projectUrl -notmatch '^https://[a-z0-9]+\.supabase\.co$') { throw "请检查 Project URL" }
 npx wrangler secret put SUPABASE_SECRET_KEY
 npx wrangler secret put JWT_SECRET
-npm run deploy
+npm run deploy -- --var "SUPABASE_URL:$projectUrl"
 ```
 
+日常更新执行 `npm run build` 和 `npm run deploy` 即可。只有首次配置或明确切换数据库时才需要传入 `--var`。
 
+### 首页提示「无法连接 Worker API」
+
+检查 `/api/setup/status` 和 `/api/public/bootstrap`。如果静态首页正常但数据接口返回 500，先对比当前 Worker 和上一正常版本的 `SUPABASE_URL`。若地址含 `PROJECT_REF`，请在 Worker 运行时变量中恢复原项目地址，保留原有密钥。确认 `setup_complete` 为 `true`、首屏接口返回 200，且节点列表与预期一致。无需因此重新初始化数据库或重装探针。
 
 ## 使用流程
 
